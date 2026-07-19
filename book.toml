@@ -1,0 +1,18 @@
+[book]
+title = "The AI Book"
+authors = ["rojesh-shikhrakar"]
+language = "en"
+
+
+[output.html]
+mathjax-support = true
+
+[output.html.search]
+enable = true
+limit-results = 15
+boost-title = 2
+boost-hierarchy = 1 
+
+[output.html.fold]
+enable = false 
+level=1

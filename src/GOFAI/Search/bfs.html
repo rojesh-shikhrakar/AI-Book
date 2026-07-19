@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BFS Explorer</title>
+<style>
+  :root{
+    --bg:#ffffff;
+    --panel:#ffffff;
+    --panel-2:#f4f6fa;
+    --border:#e2e6ef;
+    --text:#1a2030;
+    --dim:#6b7488;
+    --amber:#e0891c;
+    --amber-soft:#fdf1de;
+    --teal:#189d78;
+    --teal-soft:#e6f7f1;
+    --blue:#3b66d8;
+    --blue-soft:#eaf0ff;
+    --edge-dim:#d7dce6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;}
+  .app{max-width:1080px;margin:0 auto;padding:20px 18px 28px;}
+  header{margin-bottom:14px;}
+  .eyebrow{font-size:11px;letter-spacing:.18em;color:var(--teal);text-transform:uppercase;margin:0 0 6px;font-weight:700;}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:.01em;font-weight:800;}
+  .sub{color:var(--dim);font-size:13px;margin:0;line-height:1.55;max-width:640px;}
+
+  .stages{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap;}
+  .stage{flex:1 1 380px;background:var(--panel);border:1px solid var(--border);border-radius:14px;
+    padding:12px 14px 8px;min-width:300px;box-shadow:0 1px 2px rgba(20,30,60,.04);}
+  .stage h3{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);
+    margin:0 0 4px;font-weight:800;}
+  svg{width:100%;height:auto;display:block;}
+
+  line.edge{stroke:var(--edge-dim);stroke-width:2;
+    transition:stroke .3s ease, stroke-width .3s ease, opacity .4s ease;}
+  line.tree-edge{stroke-dasharray:5 5;}
+  line.tree-edge.discovered{stroke:var(--teal);stroke-width:3;stroke-dasharray:none;}
+  line.nontree-edge{stroke-dasharray:2 5;stroke-width:1.5;}
+  line.edge.active{stroke:var(--amber) !important;stroke-width:4 !important;stroke-dasharray:none !important;}
+
+  circle.node-circle{stroke-width:2;transition:fill .3s ease, stroke .3s ease, filter .3s ease;}
+  .n-undiscovered{fill:var(--panel-2);stroke:#c7ceda;}
+  .n-frontier{fill:var(--blue);stroke:#20409c;}
+  .n-current{fill:var(--amber);stroke:#a5620d;filter:drop-shadow(0 0 6px rgba(224,137,28,.55));}
+  .n-done{fill:var(--teal);stroke:#0e7059;}
+
+  text.node-label{font-family:inherit;font-size:15px;font-weight:800;text-anchor:middle;
+    transition:fill .3s ease;fill:var(--text);pointer-events:none;}
+  text.node-label.n-frontier,text.node-label.n-current,text.node-label.n-done{fill:#ffffff;}
+
+  circle.badge-circle{fill:#ffffff;stroke:var(--amber);stroke-width:1.4;transition:opacity .3s ease;}
+  text.badge-text{font-size:10px;font-weight:800;text-anchor:middle;fill:var(--amber);
+    transition:opacity .3s ease;pointer-events:none;}
+
+  .info-row{display:flex;gap:14px;margin-top:16px;flex-wrap:wrap;}
+  .box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:12px 14px;
+    box-shadow:0 1px 2px rgba(20,30,60,.04);}
+  .box h2{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:0 0 10px;font-weight:800;}
+  .box.processing{flex:0 0 140px;}
+  .box.queue{flex:1 1 220px;}
+  .box.visited{flex:1 1 220px;}
+  .box.message{flex:1 1 260px;}
+
+  .processing-value{font-size:28px;font-weight:800;color:var(--amber);text-align:center;
+    background:var(--amber-soft);border:1px solid var(--amber);border-radius:10px;padding:8px 0;}
+
+  .queue-row{display:flex;gap:6px;min-height:40px;align-items:center;flex-wrap:wrap;}
+  .queue-item{background:var(--blue);color:#fff;font-weight:800;font-size:15px;
+    padding:7px 12px;border-radius:8px;animation:pop-in .3s ease;position:relative;}
+  .queue-item.front{outline:2px solid var(--blue);outline-offset:2px;}
+  .queue-item.front::after{content:'next';position:absolute;top:-15px;left:50%;transform:translateX(-50%);
+    font-size:8px;letter-spacing:.06em;color:var(--dim);text-transform:uppercase;}
+  .queue-empty{color:var(--dim);font-size:12px;font-style:italic;}
+  @keyframes pop-in{from{transform:scale(.5);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+  .message-box p, .box.message p{margin:0;font-size:12.5px;line-height:1.55;color:var(--text);min-height:56px;}
+
+  .visited-row{display:flex;flex-wrap:wrap;gap:5px;}
+  .visited-chip{font-size:10.5px;background:var(--panel-2);border:1px solid var(--border);
+    border-radius:6px;padding:3px 7px;color:var(--dim);}
+  .visited-chip b{color:var(--teal);}
+
+  .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:11px;color:var(--dim);margin-top:14px;}
+  .legend-row{display:flex;align-items:center;gap:6px;}
+  .swatch{width:12px;height:12px;border-radius:3px;flex:none;}
+
+  footer.controls{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap;}
+  .ctrl-btn{background:var(--panel-2);border:1px solid var(--border);color:var(--text);
+    font-family:inherit;font-size:12px;padding:9px 16px;border-radius:9px;cursor:pointer;
+    transition:all .15s ease;}
+  .ctrl-btn:hover:not(:disabled){border-color:var(--amber);color:var(--amber);}
+  .ctrl-btn:disabled{opacity:.35;cursor:not-allowed;}
+  .ctrl-btn.primary{background:var(--amber-soft);border-color:var(--amber);color:var(--amber);}
+  .step-counter{margin-left:auto;font-size:11px;color:var(--dim);}
+
+  @media (max-width:720px){
+    .step-counter{width:100%;margin-left:0;order:99;text-align:center;margin-top:4px;}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <p class="eyebrow">graph traversal / one queue at a time</p>
+    <h1>Breadth-First Search</h1>
+    <p class="sub">The same traversal shown two ways at once: the full graph on the left, and the BFS spanning tree it builds on the right. Step through and watch the queue change by exactly one element per step.</p>
+  </header>
+
+  <div class="stages">
+    <div class="stage">
+      <h3>Graph</h3>
+      <svg id="graph-svg" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid meet">
+        <g class="edge-layer"></g>
+        <g class="node-layer"></g>
+      </svg>
+    </div>
+    <div class="stage">
+      <h3>BFS Tree</h3>
+      <svg id="tree-svg" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid meet">
+        <g class="edge-layer"></g>
+        <g class="node-layer"></g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="info-row">
+    <div class="box processing">
+      <h2>Processing</h2>
+      <div class="processing-value" id="processing-value">—</div>
+    </div>
+    <div class="box queue">
+      <h2>Queue (front → back)</h2>
+      <div class="queue-row" id="queue-row"></div>
+    </div>
+    <div class="box visited">
+      <h2>Visited Order</h2>
+      <div class="visited-row" id="visited-row"></div>
+    </div>
+    <div class="box message">
+      <h2>This Step</h2>
+      <p id="message-text"></p>
+    </div>
+  </div>
+
+  <div class="box legend">
+    <div class="legend-row"><span class="swatch" style="background:#f4f6fa;border:1px solid #c7ceda;"></span>Undiscovered</div>
+    <div class="legend-row"><span class="swatch" style="background:#3b66d8;"></span>In queue (frontier)</div>
+    <div class="legend-row"><span class="swatch" style="background:#e0891c;"></span>Currently processing</div>
+    <div class="legend-row"><span class="swatch" style="background:#189d78;"></span>Done</div>
+    <div class="legend-row"><span class="swatch" style="background:#189d78;"></span>Tree edge (solid = discovered)</div>
+    <div class="legend-row"><span class="swatch" style="background:#e0891c;"></span>Edge being checked right now</div>
+  </div>
+
+  <footer class="controls">
+    <button class="ctrl-btn" id="reset-btn">⟲ Reset</button>
+    <button class="ctrl-btn" id="prev-btn">◀ Prev</button>
+    <button class="ctrl-btn primary" id="play-btn">▶ Play</button>
+    <button class="ctrl-btn" id="next-btn">Next ▶</button>
+    <span class="step-counter" id="step-counter"></span>
+  </footer>
+</div>
+
+<script>
+// ---------- graph data ----------
+const adj = {
+  A:['B','C','D'], B:['A','E','F'], C:['A','F','G'], D:['A','G','H'],
+  E:['B','I'], F:['B','C'], G:['C','D','I'], H:['D','J'], I:['E','G'], J:['H']
+};
+const allEdges = [
+  ['A','B'],['A','C'],['A','D'],['B','E'],['B','F'],
+  ['C','F'],['C','G'],['D','G'],['D','H'],['E','I'],['G','I'],['H','J']
+];
+const graphPos = {
+  A:[320,50], B:[150,130], C:[320,140], D:[500,130],
+  E:[60,230], F:[200,230], G:[420,230], H:[560,230],
+  I:[130,340], J:[560,340]
+};
+const treePos = {
+  A:[357,50], B:[170,140], C:[380,140], D:[520,140],
+  E:[100,240], F:[240,240], G:[380,240], H:[520,240],
+  I:[100,340], J:[520,340]
+};
+const edgeKey = (u,v)=>[u,v].sort().join('-');
+
+// ---------- BFS step generation (fine-grained: dequeue / enqueue / skip) ----------
+function generateSteps(start){
+  const steps=[];
+  const visited=new Set([start]);
+  const queue=[start];
+  const order={};
+  const done=new Set();
+  const treeEdges=[];
+  let orderCounter=0;
+
+  steps.push({type:'init', current:null, queue:[...queue], visited:new Set(visited),
+    order:{...order}, treeEdges:[...treeEdges], done:new Set(done),
+    message:`Start at \\( {start}: mark visited, enqueue. Queue = [ \\){queue.join(', ')}]`});
+
+  while(queue.length){
+    const node = queue.shift();
+    orderCounter++;
+    order[node]=orderCounter;
+    steps.push({type:'dequeue', node, current:node, queue:[...queue], visited:new Set(visited),
+      order:{...order}, treeEdges:[...treeEdges], done:new Set(done),
+      message:`Dequeue \\( {node} — this is visit # \\){orderCounter}. Now check its neighbors.`});
+
+    for(const nb of adj[node]){
+      if(!visited.has(nb)){
+        visited.add(nb);
+        queue.push(nb);
+        treeEdges.push([node,nb]);
+        steps.push({type:'enqueue', node:nb, current:node, queue:[...queue], visited:new Set(visited),
+          order:{...order}, treeEdges:[...treeEdges], done:new Set(done),
+          message:`\\( {nb} is new → mark visited, enqueue. Queue = [ \\){queue.join(', ')}]`});
+      } else {
+        steps.push({type:'skip', node:nb, current:node, queue:[...queue], visited:new Set(visited),
+          order:{...order}, treeEdges:[...treeEdges], done:new Set(done),
+          message:`${nb} already visited → skip, no change to queue.`});
+      }
+    }
+    done.add(node);
+  }
+  const orderStr = Object.keys(order).sort((a,b)=>order[a]-order[b]).join(' → ');
+  steps.push({type:'complete', current:null, queue:[], visited:new Set(visited),
+    order:{...order}, treeEdges:[...treeEdges], done:new Set(done),
+    message:`Queue is empty — BFS complete. Visit order: ${orderStr}`});
+  return steps;
+}
+
+const steps = generateSteps('A');
+const fullTreeEdgeKeys = new Set(steps[steps.length-1].treeEdges.map(([u,v])=>edgeKey(u,v)));
+
+// ---------- build a panel (graph or tree) ----------
+const svgNS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs){ const e=document.createElementNS(svgNS, tag); for(const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+function buildPanel(svgId, positions, edgesForPanel){
+  const svg = document.getElementById(svgId);
+  const edgeLayer = svg.querySelector('.edge-layer');
+  const nodeLayer = svg.querySelector('.node-layer');
+  const edgeEls={}, edgeMeta={};
+
+  edgesForPanel.forEach(([u,v])=>{
+    const k = edgeKey(u,v);
+    const isTree = fullTreeEdgeKeys.has(k);
+    const [x1,y1]=positions[u], [x2,y2]=positions[v];
+    const line = el('line', {x1,y1,x2,y2, class:'edge ' + (isTree?'tree-edge':'nontree-edge')});
+    edgeLayer.appendChild(line);
+    edgeEls[k]=line;
+    edgeMeta[k]={isTree,u,v};
+  });
+
+  const circleEls={}, labelEls={}, badgeCircleEls={}, badgeTextEls={};
+  Object.keys(positions).forEach(id=>{
+    const [x,y]=positions[id];
+    const circle = el('circle', {cx:x, cy:y, r:22, class:'node-circle n-undiscovered'});
+    const label = el('text', {x, y:y+5, class:'node-label'});
+    label.textContent = id;
+    const badgeC = el('circle', {cx:x+16, cy:y-16, r:10, class:'badge-circle', style:'opacity:0'});
+    const badgeT = el('text', {x:x+16, y:y-12, class:'badge-text', style:'opacity:0'});
+    nodeLayer.appendChild(circle);
+    nodeLayer.appendChild(badgeC);
+    nodeLayer.appendChild(badgeT);
+    nodeLayer.appendChild(label);
+    circleEls[id]=circle; labelEls[id]=label;
+    badgeCircleEls[id]=badgeC; badgeTextEls[id]=badgeT;
+  });
+
+  return {circleEls, labelEls, badgeCircleEls, badgeTextEls, edgeEls, edgeMeta};
+}
+
+const graphPanel = buildPanel('graph-svg', graphPos, allEdges);
+const treeEdgesOnly = allEdges.filter(([u,v])=>fullTreeEdgeKeys.has(edgeKey(u,v)));
+const treePanel = buildPanel('tree-svg', treePos, treeEdgesOnly);
+const panels = [graphPanel, treePanel];
+
+// ---------- apply a step's state to both panels ----------
+function styleStepOnPanel(panel, step, activeKey){
+  Object.keys(step.order === undefined ? {} : graphPos).forEach(()=>{}); // no-op guard
+  Object.keys(graphPos).forEach(id=>{
+    const circle = panel.circleEls[id];
+    const label = panel.labelEls[id];
+    let cls;
+    if(id === step.current) cls='n-current';
+    else if(step.done.has(id)) cls='n-done';
+    else if(step.visited.has(id)) cls='n-frontier';
+    else cls='n-undiscovered';
+    circle.setAttribute('class', 'node-circle ' + cls);
+    label.setAttribute('class', 'node-label ' + cls);
+
+    if(step.order[id]){
+      panel.badgeCircleEls[id].style.opacity = 1;
+      panel.badgeTextEls[id].style.opacity = 1;
+      panel.badgeTextEls[id].textContent = step.order[id];
+    } else {
+      panel.badgeCircleEls[id].style.opacity = 0;
+      panel.badgeTextEls[id].style.opacity = 0;
+    }
+  });
+
+  Object.keys(panel.edgeEls).forEach(k=>{
+    const line = panel.edgeEls[k];
+    const {isTree} = panel.edgeMeta[k];
+    let base = 'edge ' + (isTree?'tree-edge':'nontree-edge');
+    if(isTree){
+      const discovered = step.treeEdges.some(([u,v])=>edgeKey(u,v)===k);
+      if(discovered) base += ' discovered';
+    }
+    if(k===activeKey) base += ' active';
+    line.setAttribute('class', base);
+  });
+}
+
+// ---------- step navigation & side panel ----------
+let stepIndex = 0;
+let playTimer = null;
+
+const processingValueEl = document.getElementById('processing-value');
+const queueRowEl = document.getElementById('queue-row');
+const messageTextEl = document.getElementById('message-text');
+const visitedRowEl = document.getElementById('visited-row');
+const stepCounterEl = document.getElementById('step-counter');
+const prevBtn = document.getElementById('prev-btn');
+const nextBtn = document.getElementById('next-btn');
+const playBtn = document.getElementById('play-btn');
+const resetBtn = document.getElementById('reset-btn');
+
+function renderStep(){
+  const step = steps[stepIndex];
+  const activeKey = (step.type==='enqueue' || step.type==='skip') && step.current
+    ? edgeKey(step.current, step.node) : null;
+
+  panels.forEach(p=>styleStepOnPanel(p, step, activeKey));
+
+  processingValueEl.textContent = step.current || '—';
+
+  queueRowEl.innerHTML = '';
+  if(step.queue.length===0){
+    const empty = document.createElement('div');
+    empty.className='queue-empty';
+    empty.textContent='empty';
+    queueRowEl.appendChild(empty);
+  } else {
+    step.queue.forEach((n,i)=>{
+      const box = document.createElement('div');
+      box.className = 'queue-item' + (i===0?' front':'');
+      box.textContent = n;
+      queueRowEl.appendChild(box);
+    });
+  }
+
+  messageTextEl.textContent = step.message;
+
+  visitedRowEl.innerHTML = '';
+  Object.keys(step.order).sort((a,b)=>step.order[a]-step.order[b]).forEach(n=>{
+    const chip = document.createElement('span');
+    chip.className='visited-chip';
+    chip.innerHTML = n + '<b>#' + step.order[n] + '</b>';
+    visitedRowEl.appendChild(chip);
+  });
+
+  stepCounterEl.textContent = `Step \\( {stepIndex+1} / \\){steps.length}`;
+  prevBtn.disabled = stepIndex===0;
+  nextBtn.disabled = stepIndex===steps.length-1;
+  if(stepIndex===steps.length-1) stopPlay();
+}
+
+function goTo(i){
+  stepIndex = Math.max(0, Math.min(steps.length-1, i));
+  renderStep();
+}
+prevBtn.addEventListener('click', ()=>goTo(stepIndex-1));
+nextBtn.addEventListener('click', ()=>goTo(stepIndex+1));
+resetBtn.addEventListener('click', ()=>{ stopPlay(); goTo(0); });
+
+function stopPlay(){
+  if(playTimer){ clearInterval(playTimer); playTimer=null; playBtn.textContent='▶ Play'; }
+}
+playBtn.addEventListener('click', ()=>{
+  if(playTimer){ stopPlay(); return; }
+  if(stepIndex===steps.length-1) goTo(0);
+  playBtn.textContent='⏸ Pause';
+  playTimer = setInterval(()=>{
+    if(stepIndex>=steps.length-1){ stopPlay(); return; }
+    goTo(stepIndex+1);
+  }, 950);
+});
+
+renderStep();
+</script>
+</body>
+</html>
