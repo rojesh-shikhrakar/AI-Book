@@ -257,17 +257,9 @@ and:
 
 Then:
 
-\\[ P(Flu\mid Fever)
-================
+\\[ P(Flu\mid Fever) = \frac{P(Flu\land Fever)}{P(Fever)} \\]
 
-\frac{P(Flu\land Fever)}{P(Fever)} \\]
-
-\\[ P(Flu\mid Fever)
-================
-
-# \frac{0.24}{0.30}
-
-0.8 \\]
+\\[ P(Flu\mid Fever) = \frac{0.24}{0.30} 0.8 \\]
 
 Thus, the probability that a patient has flu given fever is 0.8.
 
@@ -345,11 +337,11 @@ Specific values are written in lowercase:
 
 ## 4.2 Examples of Random Variables
 
-* (Weather\in{Sunny,Rainy,Cloudy})
-* (Disease\in{Present,Absent})
-* (ExamScore\in{0,1,\dots,100})
-* (Temperature\in\mathbb{R})
-* (Traffic\in{Low,Medium,High})
+* \\(Weather\in{Sunny,Rainy,Cloudy}\\)
+* \\(Disease\in{Present,Absent}\\)
+* \\(ExamScore\in{0,1,\dots,100}\\)
+* \\(Temperature\in\mathbb{R}\\)
+* \\(Traffic\in{Low,Medium,High}\\)
 
 ---
 
@@ -600,10 +592,10 @@ More precisely:
 
 | Concept    | Expression   | Meaning                                      |
 | ---------- | ------------ | -------------------------------------------- |
-| Prior      | (P(H))       | Belief before evidence                       |
-| Likelihood | (P(E\mid H)) | Probability of evidence under the hypothesis |
-| Evidence   | (P(E))       | Overall probability of evidence              |
-| Posterior  | (P(H\mid E)) | Updated belief after evidence                |
+| Prior      | \\(P(H)\\)       | Belief before evidence                       |
+| Likelihood | \\(P(E\mid H)\\) | Probability of evidence under the hypothesis |
+| Evidence   | \\(P(E)\\)       | Overall probability of evidence              |
+| Posterior  | \\(P(H\mid E)\\) | Updated belief after evidence                |
 
 ---
 
@@ -627,8 +619,8 @@ the full joint distribution is:
 
 Consider:
 
-* (Rain)
-* (Traffic)
+* Rain
+* Traffic
 
 The full joint distribution contains four combinations.
 
@@ -667,17 +659,9 @@ To calculate:
 
 use:
 
-\\[ P(Rain\mid Traffic)
-===================
+\\[ P(Rain\mid Traffic) = \frac{P(Rain,Traffic)}{P(Traffic)} \\]
 
-\frac{P(Rain,Traffic)}{P(Traffic)} \\]
-
-\\[ P(Rain\mid Traffic)
-===================
-
-# \frac{0.30}{0.50}
-
-0.60 \\]
+\\[ P(Rain\mid Traffic) =  \frac{0.30}{0.50} 0.60 \\]
 
 ---
 
@@ -711,14 +695,7 @@ The normalization constant ensures that the final probabilities sum to 1.
 
 For a Boolean query variable (X):
 
-\\[ P(X\mid e)
-==========
-
-\alpha
-\left[
-P(X,e),P(\neg X,e)
-\right \\]
-]
+\\[ P(X\mid e)= \alpha \left[P(X,e),P(\neg X,e)\right] \\]
 
 The values are divided by their sum.
 
@@ -763,10 +740,7 @@ Sum the rows where (Rain=True) and (WetGrass=True):
 
 ### Step 3: Apply conditional probability
 
-\\[ P(Rain\mid WetGrass)
-====================
-
-\frac{0.35}{0.55} \\]
+\\[ P(Rain\mid WetGrass) = \frac{0.35}{0.55} \\]
 
 \\[ P(Rain\mid WetGrass)\approx 0.636 \\]
 
@@ -848,10 +822,7 @@ Let:
 
 Then:
 
-\\[ P(H\mid E)
-==========
-
-\frac{P(E\mid H)P(H)}{P(E)} \\]
+\\[ P(H\mid E) = \frac{P(E\mid H)P(H)}{P(E)} \\]
 
 Where:
 
@@ -866,20 +837,11 @@ Where:
 
 For a Boolean hypothesis (H):
 
-\\[ P(E)
-====
-
-P(E\mid H)P(H)
-+
-P(E\mid \neg H)P(\neg H) \\]
+\\[ P(E) = P(E\mid H)P(H) + P(E\mid \neg H)P(\neg H) \\]
 
 Therefore:
 
-\\[ P(H\mid E)
-==========
-
-\frac{P(E\mid H)P(H)}
-{P(E\mid H)P(H)+P(E\mid\neg H)P(\neg H)} \\]
+\\[ P(H\mid E) = \frac{P(E\mid H)P(H)} {P(E\mid H)P(H)+P(E\mid\neg H)P(\neg H)} \\]
 
 ---
 
@@ -907,44 +869,25 @@ Find:
 
 Using Bayes’ rule:
 
-\\[ P(Disease\mid Positive)
-=======================
-
-\frac{P(Positive\mid Disease)P(Disease)}
-{P(Positive)} \\]
+\\[ P(Disease\mid Positive) = \frac{P(Positive\mid Disease)P(Disease)} {P(Positive)} \\]
 
 First calculate (P(Positive)):
 
-\\[ P(Positive)
-===========
+\\[ P(Positive) = P(Positive\mid Disease)P(Disease) + P(Positive\mid\neg Disease)P(\neg Disease) \\]
 
-P(Positive\mid Disease)P(Disease)
-+
-P(Positive\mid\neg Disease)P(\neg Disease) \\]
-
-\\[ P(Positive)
-===========
-
-(0.95)(0.01)+(0.05)(0.99) \\]
+\\[ P(Positive) = (0.95)(0.01)+(0.05)(0.99) \\]
 
 \\[ P(Positive)=0.0095+0.0495=0.059 \\]
 
 Therefore:
 
-\\[ P(Disease\mid Positive)
-=======================
+\\[ P(Disease\mid Positive) = \frac{0.95\times0.01}{0.059} \\]
 
-\frac{0.95\times0.01}{0.059} \\]
-
-\\[ P(Disease\mid Positive)
-=======================
-
-\frac{0.0095}{0.059}
-\approx0.161 \\]
+\\[ P(Disease\mid Positive) = \frac{0.0095}{0.059} \approx0.161 \\]
 
 Thus:
 
-\\[ \boxed{P(Disease\mid Positive)\approx16.1%} \\]
+\\[ \boxed{P(Disease\mid Positive)\approx 16.1%} \\]
 
 Even though the test has 95% sensitivity, the probability of disease after a positive result is only about 16.1% because the disease is rare and false positives occur.
 
@@ -976,11 +919,7 @@ Total positive tests:
 
 Therefore:
 
-\\[ P(Disease\mid Positive)
-=======================
-
-\frac{95}{590}
-\approx0.161 \\]
+\\[ P(Disease\mid Positive) = \frac{95}{590} \approx0.161 \\]
 
 This confirms the Bayes’ rule calculation.
 
@@ -994,11 +933,7 @@ Suppose there are mutually exclusive and exhaustive hypotheses:
 
 Then:
 
-\\[ P(H_i\mid E)
-============
-
-\frac{P(E\mid H_i)P(H_i)}
-{\sum_{j=1}^{n}P(E\mid H_j)P(H_j)} \\]
+\\[ P(H_i\mid E) = \frac{P(E\mid H_i)P(H_i)} {\sum_{j=1}^{n}P(E\mid H_j)P(H_j)} \\]
 
 ---
 
@@ -1014,37 +949,19 @@ A factory has three machines:
 
 A defective product is selected. Find the probability that it came from (M_3).
 
-\\[ P(M_3\mid D)
-============
-
-\frac{P(D\mid M_3)P(M_3)}
-{P(D)} \\]
+\\[ P(M_3\mid D) = \frac{P(D\mid M_3)P(M_3)} {P(D)} \\]
 
 Calculate the total probability of a defect:
 
-\\[ P(D)
-====
-
-(0.01)(0.50)
-+
-(0.02)(0.30)
-+
-(0.05)(0.20) \\]
+\\[ P(D) = (0.01)(0.50) + (0.02)(0.30) +(0.05)(0.20) \\]
 
 \\[ P(D)=0.005+0.006+0.010=0.021 \\]
 
 Therefore:
 
-\\[ P(M_3\mid D)
-============
+\\[ P(M_3\mid D) = \frac{0.05\times0.20}{0.021} \\]
 
-\frac{0.05\times0.20}{0.021} \\]
-
-\\[ P(M_3\mid D)
-============
-
-\frac{0.010}{0.021}
-\approx0.4762 \\]
+\\[ P(M_3\mid D) = \frac{0.010}{0.021} \approx0.4762 \\]
 
 Thus, the defective product has approximately a 47.62% probability of coming from (M_3).
 
@@ -1233,19 +1150,11 @@ For variables:
 the joint distribution is:
 
 \\[ \boxed{
-P(X_1,X_2,\dots,X_n)
-====================
-
-\prod_{i=1}^{n}
-P(X_i\mid Parents(X_i))
-} \\]
+P(X_1,X_2,\dots,X_n) = \prod_{i=1}^{n} P(X_i\mid Parents(X_i))} \\]
 
 For the burglary network:
 
-\\[ P(B,E,A,J,M)
-============
-
-P(B)P(E)P(A\mid B,E)P(J\mid A)P(M\mid A) \\]
+\\[ P(B,E,A,J,M) = P(B)P(E)P(A\mid B,E)P(J\mid A)P(M\mid A) \\]
 
 ---
 
@@ -1257,14 +1166,7 @@ Find:
 
 Using factorization:
 
-\\[ P(B,\neg E,A,J,M)
-=================
-
-P(B)
-P(\neg E)
-P(A\mid B,\neg E)
-P(J\mid A)
-P(M\mid A) \\]
+\\[ P(B,\neg E,A,J,M) = P(B) \\ P(\neg E)\\  P(A\mid B,\neg E) P(J\mid A) P(M\mid A) \\]
 
 Substituting values:
 
@@ -1534,18 +1436,11 @@ Enumeration uses the full joint distribution implied by the Bayesian network.
 
 For a query variable (X), evidence (e), and hidden variables (Y):
 
-\\[ P(X\mid e)
-==========
-
-\alpha
-\sum_Y P(X,e,Y) \\]
+\\[ P(X\mid e) = \alpha \sum_Y P(X,e,Y) \\]
 
 Using network factorization:
 
-\\[ P(X,e,Y)
-========
-
-\prod_iP(X_i\mid Parents(X_i)) \\]
+\\[ P(X,e,Y) = \prod_iP(X_i\mid Parents(X_i)) \\]
 
 ### General steps
 
@@ -1577,42 +1472,23 @@ Find:
 
 First:
 
-\\[ P(WetGrass)
-===========
+\\[ P(WetGrass) = P(WetGrass\mid Rain)P(Rain) + P(WetGrass\mid\neg Rain)P(\neg Rain) \\]
 
-P(WetGrass\mid Rain)P(Rain)
-+
-P(WetGrass\mid\neg Rain)P(\neg Rain) \\]
-
-\\[ P(WetGrass)
-===========
-
-(0.9)(0.2)+(0.1)(0.8) \\]
+\\[ P(WetGrass) = (0.9)(0.2)+(0.1)(0.8) \\]
 
 \\[ P(WetGrass)=0.18+0.08=0.26 \\]
 
 Therefore:
 
-\\[ P(Rain\mid WetGrass)
-====================
+\\[ P(Rain\mid WetGrass) = \frac{P(WetGrass\mid Rain)P(Rain)} {P(WetGrass)} \\]
 
-\frac{P(WetGrass\mid Rain)P(Rain)}
-{P(WetGrass)} \\]
+\\[ P(Rain\mid WetGrass) = \frac{0.9\times0.2}{0.26} \\]
 
-\\[ P(Rain\mid WetGrass)
-====================
-
-\frac{0.9\times0.2}{0.26} \\]
-
-\\[ P(Rain\mid WetGrass)
-====================
-
-\frac{0.18}{0.26}
-\approx0.6923 \\]
+\\[ P(Rain\mid WetGrass) = \frac{0.18}{0.26} \approx0.6923 \\]
 
 Thus:
 
-\\[ \boxed{P(Rain\mid WetGrass)\approx69.23%} \\]
+\\[ \boxed{P(Rain \mid WetGrass) \approx 69.23%} \\]
 
 ---
 
@@ -1721,10 +1597,7 @@ Once the Markov blanket of a node is known, the node is conditionally independen
 
 For node (X):
 
-\\[ P(X\mid AllOtherVariables)
-==========================
-
-P(X\mid MarkovBlanket(X)) \\]
+\\[ P(X\mid AllOtherVariables) = P(X\mid MarkovBlanket(X)) \\]
 
 The Markov blanket is important in:
 
@@ -1807,10 +1680,7 @@ Attendance ────────┘
 
 Factorization:
 
-\\[ P(S,A,K,P)
-==========
-
-P(S)P(A)P(K\mid S,A)P(P\mid K) \\]
+\\[ P(S,A,K,P) = P(S)P(A)P(K\mid S,A)P(P\mid K) \\]
 
 Possible reasoning:
 
@@ -1948,11 +1818,7 @@ A standard Bayesian network must be acyclic.
 
 ## Bayes’ rule
 
-\\[ P(A\mid B)
-==========
-
-\frac{P(B\mid A)P(A)}
-{P(B)} \\]
+\\[ P(A\mid B) = \frac{P(B\mid A)P(A)} {P(B)} \\]
 
 ## Total probability
 
@@ -1960,26 +1826,15 @@ A standard Bayesian network must be acyclic.
 
 ## Bayes’ rule with multiple hypotheses
 
-\\[ P(H_i\mid E)
-============
-
-\frac{P(E\mid H_i)P(H_i)}
-{\sum_jP(E\mid H_j)P(H_j)} \\]
+\\[ P(H_i\mid E) = \frac{P(E\mid H_i)P(H_i)} {\sum_jP(E\mid H_j)P(H_j)} \\]
 
 ## Bayesian network factorization
 
-\\[ P(X_1,\dots,X_n)
-================
-
-\prod_{i=1}^{n}
-P(X_i\mid Parents(X_i)) \\]
+\\[ P(X_1,\dots,X_n) = \prod_{i=1}^{n} P(X_i\mid Parents(X_i)) \\]
 
 ## General inference
 
-\\[ P(X\mid e)
-==========
-
-\alpha\sum_Y P(X,e,Y) \\]
+\\[ P(X\mid e) = \alpha\sum_Y P(X,e,Y) \\]
 
 ---
 
@@ -2488,8 +2343,7 @@ Explain how the model could calculate:
 ## Problem 3
 
 \\[ P(Disease,Fever)
-================
-
+=
 P(Fever\mid Disease)P(Disease) \\]
 
 \\[ =(0.80)(0.10)=0.08 \\]
@@ -2515,14 +2369,14 @@ Given:
 Calculate:
 
 \\[ P(Word)
-=======
+=
 
 P(Word\mid Spam)P(Spam)
 +
 P(Word\mid\neg Spam)P(\neg Spam) \\]
 
 \\[ P(Word)
-=======
+=
 
 (0.70)(0.30)+(0.10)(0.70) \\]
 
@@ -2531,8 +2385,7 @@ P(Word\mid\neg Spam)P(\neg Spam) \\]
 Therefore:
 
 \\[ P(Spam\mid Word)
-================
-
+=
 \frac{0.70\times0.30}{0.28} \\]
 
 \\[ P(Spam\mid Word)=0.75 \\]
@@ -2552,7 +2405,7 @@ Given:
 Calculate:
 
 \\[ P(+)
-====
+=
 
 (0.90)(0.04)+(0.08)(0.96) \\]
 
@@ -2561,12 +2414,12 @@ Calculate:
 Therefore:
 
 \\[ P(D\mid+)
-=========
+=
 
 \frac{0.90\times0.04}{0.1128} \\]
 
 \\[ P(D\mid+)
-=========
+=
 
 \frac{0.036}{0.1128}
 \approx0.3191 \\]
@@ -2588,13 +2441,11 @@ Thus, the posterior probability is approximately 31.91%.
 ### 3. Find (P(A\mid B))
 
 \\[ P(A\mid B)
-==========
-
+=
 \frac{P(A,B)}{P(B)} \\]
 
 \\[ P(A\mid B)
-==========
-
+=
 # \frac{0.20}{0.30}
 
 0.6667 \\]
@@ -2608,7 +2459,7 @@ If independent:
 But:
 
 \\[ P(A)P(B)
-========
+=
 
 (0.50)(0.30)=0.15 \\]
 
@@ -2629,7 +2480,7 @@ For:
 the factorization is:
 
 \\[ P(A,B,C)
-========
+=
 
 P(A)P(B\mid A)P(C\mid B) \\]
 
@@ -2640,7 +2491,7 @@ P(A)P(B\mid A)P(C\mid B) \\]
 First calculate:
 
 \\[ P(R)
-====
+=
 
 P(R\mid B_1)P(B_1)
 +
@@ -2649,7 +2500,7 @@ P(R\mid B_2)P(B_2)
 P(R\mid B_3)P(B_3) \\]
 
 \\[ P(R)
-====
+=
 
 (0.2)(0.5)+(0.5)(0.3)+(0.8)(0.2) \\]
 
@@ -2658,19 +2509,16 @@ P(R\mid B_3)P(B_3) \\]
 Therefore:
 
 \\[ P(B_3\mid R)
-============
-
+=
 \frac{P(R\mid B_3)P(B_3)}
 {P(R)} \\]
 
 \\[ P(B_3\mid R)
-============
-
+=
 \frac{0.8\times0.2}{0.41} \\]
 
 \\[ P(B_3\mid R)
-============
-
+=
 \frac{0.16}{0.41}
 \approx0.3902 \\]
 
@@ -2685,14 +2533,14 @@ Given:
 Calculate:
 
 \\[ P(W)
-====
+=
 
 P(W\mid R)P(R)
 +
 P(W\mid\neg R)P(\neg R) \\]
 
 \\[ P(W)
-====
+=
 
 (0.85)(0.25)+(0.15)(0.75) \\]
 
@@ -2701,13 +2549,11 @@ P(W\mid\neg R)P(\neg R) \\]
 Therefore:
 
 \\[ P(R\mid W)
-==========
-
+=
 \frac{0.85\times0.25}{0.325} \\]
 
 \\[ P(R\mid W)
-==========
-
+=
 \frac{0.2125}{0.325}
 \approx0.6538 \\]
 
@@ -2730,8 +2576,7 @@ Bayes’ rule is a probabilistic formula used to revise the probability of a hyp
 It is given by:
 
 \\[ P(H\mid E)
-==========
-
+=
 \frac{P(E\mid H)P(H)}
 {P(E)} \\]
 
@@ -2745,7 +2590,7 @@ Here:
 For a Boolean hypothesis:
 
 \\[ P(E)
-====
+=
 
 P(E\mid H)P(H)
 +
@@ -2756,8 +2601,7 @@ For example, suppose 1% of people have a disease, the test correctly detects 95%
 Then:
 
 \\[ P(Disease\mid Positive)
-=======================
-
+=
 \frac{0.95\times0.01}
 {(0.95\times0.01)+(0.05\times0.99)} \\]
 
@@ -2788,8 +2632,7 @@ Its major components are:
 A Bayesian network represents the joint probability distribution as:
 
 \\\\[ P(X_1,\dots,X_n)
-================
-
+=
 \prod_{i=1}^{n}
 P(X_i\mid Parents(X_i))
 \\ \\]
@@ -2802,8 +2645,7 @@ For example, in the network:
 the full joint distribution is:
 
 \\\\[ P(Rain,WetRoad,Accident)
-========================
-
+=
 P(Rain)
 P(WetRoad\mid Rain)
 P(Accident\mid WetRoad)

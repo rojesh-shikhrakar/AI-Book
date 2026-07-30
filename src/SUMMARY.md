@@ -16,9 +16,15 @@
     - [Logic](./GOFAI/KRR/Logic/REAMDE.md)
         - [Propositional Logic](./GOFAI/KRR/Logic/Propositional.md)
         - [FOPL](./GOFAI/KRR/Logic/FOPL.md)
+    - [Uncertain Knowledge](./GOFAI/KRR/UncertainKnowledge.md)
 - [Expert Systems](./GOFAI/KRR/ExpertSystems.md)
 - [Learning Agents](./Learning/README.md)
     - [Machine Learning](./Learning/MachineLearning.md)
     - [Neural Networks & Deep Learning](./Learning/NN2DL.md)
 - [Natural Language Understanding](./NLU/README.md)
 - [Computer Vision](./CV/README.md)
+
+# Programming
+
+- [Prolog](./GOFAI/Prolog/README.md)
+    - [Mini-Projects](./GOFAI/Prolog/MiniProjects.md)
